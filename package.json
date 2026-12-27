@@ -1,0 +1,17 @@
+{
+  "name": "winter-merry-pantry",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Plan a holiday dinner by chatting with a little red saucepan. Turn pantry quantities, guest changes and a serving time into a menu, shopping list and prep schedule.",
+  "homepage": "https://winterlabs.srv1165436.hstgr.cloud/merry-pantry/",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "test": "node --test projects/merry-pantry/plan.test.mjs",
+    "start": "python -m http.server 8090 --bind 127.0.0.1 --directory dist",
+    "e2e": "python test/flows.py merry-pantry"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
