@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fff6e8">
+<title>Merry Pantry · Holiday dinner planner</title>
+<link rel="stylesheet" href="table.css">
+<script type="module" src="chat.mjs"></script>
+</head><body data-view="chat">
+<svg aria-hidden="true" width="0" height="0" style="position:absolute">
+<symbol id="spark" viewBox="0 0 32 32"><path fill="currentColor" stroke="none" d="M16 0 Q17 15 32 16 Q17 17 16 32 Q15 17 0 16 Q15 15 16 0"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6h5"/></symbol>
+<symbol id="guest" viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="4.5"/><path d="M3.5 21c0-5 3.5-9 8.5-9s8.5 4 8.5 9z"/></symbol>
+<symbol id="reload" viewBox="0 0 24 24"><path d="M4 3v6h6M4 9a9 9 0 1 1 .7 7"/></symbol>
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M3 16v4h18v-4"/></symbol>
+<symbol id="send" viewBox="0 0 24 24"><path d="M12 21V3m-8 8 8-8 8 8"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M2 12h20M12 2v20"/></symbol>
+</svg>
+<header>
+  <div class="nav">
+    <b class="brand"><i class="holly art"></i>Merry Pantry</b>
+    <button id="restart" aria-label="Start over"><svg><use href="#reload"/></svg><span>Start over</span></button>
+    <button id="save" aria-label="Save plan"><svg><use href="#download"/></svg><span>Save <em>plan</em></span></button>
+  </div>
+</header>
+<nav id="views" aria-label="Workspace">
+  <button data-view="chat" aria-pressed="true">Chat</button>
+  <button data-view="plan" aria-pressed="false">Your plan</button>
+</nav>
+<main>
+<section id="chat" aria-labelledby="headline">
+  <h1 id="headline">Let’s plan your feast<svg aria-hidden="true"><use href="#spark"/></svg></h1>
+  <div class="conversation" tabindex="0" aria-label="Conversation">
+    <div id="messages" role="log" aria-label="Chat with Merry"></div>
+    <div id="suggest" aria-label="Try a reply"></div>
+  </div>
+  <form id="compose">
+    <input id="message" type="text" aria-label="Message Merry" placeholder="Tell Merry your plans…" maxlength="280" autocomplete="off" required>
+    <button aria-label="Send message" id="send-now"><svg><use href="#send"/></svg></button>
+  </form>
+</section>
+<section id="plan" aria-label="Dinner plan">
+  <div class="tape"></div>
+  <div class="recipe">
+    <div id="platter" class="art"></div>
+    <h2 id="occasion">Christmas dinner</h2>
+    <div id="meta">
+      <span><svg aria-hidden="true"><use href="#guest"/></svg><span id="people"></span></span>
+      <span><svg aria-hidden="true"><use href="#clock"/></svg><span id="time"></span></span>
+    </div>
+    <p id="servings" hidden></p>
+    <div class="line"><i></i></div>
+    <nav id="tabs" aria-label="Plan sections">
+      <button data-tab="menu" aria-pressed="true">Menu</button>
+      <button data-tab="shopping" aria-pressed="false">Shopping</button>
+      <button data-tab="timeline" aria-pressed="false">Timeline</button>
+    </nav>
+    <div id="contents" tabindex="0" aria-label="Plan details"></div>
+  </div>
+</section>
+</main>
+<dialog id="confirm" aria-labelledby="sure">
+  <h2 id="sure">Start over?</h2>
+  <p>Your current chat and dinner plan will be cleared.</p>
+  <form method="dialog"><button value="cancel">Keep plan</button><button value="reset">Start over</button></form>
+</dialog>
+<div id="notice" aria-live="polite"></div>
+</body></html>
